@@ -1,0 +1,112 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'wouter';
+import Button from '../components/Button';
+import { ChevronDown, Star, Users, Award, TrendingUp } from 'lucide-react';
+
+const Hero: React.FC = () => {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <section 
+      id="hero" 
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black"
+      style={{
+        backgroundImage: `
+          linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(193, 1, 1, 0.1) 50%, rgba(0, 0, 0, 0.9) 100%),
+          url(https://media.zenfs.com/en/aol_ny_post_us_news_articles_123/0d10a8121ac519474a61310555df1ac6)
+        `,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        transform: `translateY(${scrollY * 0.3}px)`,
+      }}
+    >
+      <div 
+        className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80 backdrop-blur-sm"
+        style={{ opacity: scrollY / 1000 }}
+      ></div>
+
+      <div className="container px-4 z-10 text-center">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-4 md:mb-6 tracking-tight text-white leading-tight">
+          <span className="block mb-1 md:mb-2 text-white">JOHN</span> 
+          <span className="text-primary text-5xl sm:text-6xl md:text-8xl lg:text-9xl">ALITE</span>
+        </h1>
+        
+        <p className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6 text-gray-200 max-w-4xl mx-auto leading-tight px-2">
+          From <span className="text-primary">Mob Enforcer</span> to <span className="text-gold">Councilman</span> and <span className="text-primary">Advocate</span>
+        </p>
+
+        <p className="text-base sm:text-lg md:text-2xl lg:text-3xl italic text-gold mb-6 md:mb-8 max-w-3xl mx-auto font-light px-2">
+          "Turning my past into purpose"
+        </p>
+
+        {/* Authentic Social Proof Stats */}
+        <div className="grid grid-cols-2 md:flex md:flex-wrap justify-center items-center gap-3 md:gap-6 mb-8 md:mb-10 text-xs sm:text-sm md:text-base px-2">
+          <div className="flex items-center testimonial-card px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-full">
+            <Award className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 mr-1 md:mr-2 text-gold" />
+            <span className="text-white font-bold text-xs sm:text-sm md:text-base">5 Published Books</span>
+          </div>
+          <div className="flex items-center testimonial-card px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-full">
+            <Star className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 mr-1 md:mr-2 text-yellow-400" />
+            <span className="text-white font-bold text-xs sm:text-sm md:text-base">Netflix Featured</span>
+          </div>
+          <div className="flex items-center testimonial-card px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-full">
+            <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 mr-1 md:mr-2 text-green-400" />
+            <span className="text-white font-bold text-xs sm:text-sm md:text-base">Elected Councilman</span>
+          </div>
+          <div className="flex items-center testimonial-card px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-full">
+            <Users className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 mr-1 md:mr-2 text-blue-400" />
+            <span className="text-white font-bold text-xs sm:text-sm md:text-base">Youth Advocate</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 md:gap-6 px-4">
+          <Link href="/booking">
+            <Button 
+              className="btn-gold w-full sm:w-auto sm:min-w-[200px] md:min-w-[250px] group relative overflow-hidden text-lg md:text-xl px-6 md:px-10 py-4 md:py-5 shadow-2xl"
+              aria-label="Book John Alite for an event"
+            >
+              <span className="relative z-10 font-black flex items-center gap-2">
+                BOOK SPEAKING EVENT
+              </span>
+            </Button>
+          </Link>
+        </div>
+        
+        {/* Trust Indicators */}
+        <div className="mt-12 text-center">
+          <p className="text-gold font-bold text-sm sm:text-base md:text-lg lg:text-xl mb-4 px-2">
+            ✅ Authentic Story • 📚 Published Author • 🎯 Professional Speaker
+          </p>
+          <p className="text-gray-400 text-xs sm:text-sm px-2">
+            Supporting youth advocacy and criminal justice reform
+          </p>
+        </div>
+      </div>
+      
+      <Link href="/about">
+        <a 
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gold hover:text-primary transition-colors duration-300 animate-bounce"
+          aria-label="Learn more about John Alite"
+        >
+          <ChevronDown size={40} />
+        </a>
+      </Link>
+
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_black_100%)] opacity-50"></div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
